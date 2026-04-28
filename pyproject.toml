@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manthlang"
+version = "0.1.0"
+description = "A small expression language interpreter"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "ManthLang" }]
+
+[project.scripts]
+manth = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "repl*", "runtime*", "utils*"]

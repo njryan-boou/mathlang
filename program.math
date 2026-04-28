@@ -1,0 +1,163 @@
+# =============================================
+# program.math — full edge case test suite
+# =============================================
+
+
+# ----- Basic arithmetic -----
+2 + 3
+10 - 4
+3 * 7
+20 / 4
+2 ^ 10
+17 % 5
+10 % 3
+
+
+# ----- Operator precedence -----
+# Expected: 2 + (3 * 4) = 14
+2 + 3 * 4
+
+# Expected: (2 + 3) * 4 = 20
+(2 + 3) * 4
+
+# Expected: 2 ^ 3 ^ 2 = 2 ^ 9 = 512  (right-associative)
+2 ^ 3 ^ 2
+
+# Expected: 100 - 30 - 10 = 60  (left-associative)
+100 - 30 - 10
+
+
+# ----- Unary minus -----
+-5
+-3 * 4
+-(2 + 3)
+-(-7)
+
+
+# ----- Implicit multiplication -----
+x = 3
+2x
+x x
+(2 + 1)(x)
+
+
+# ----- Floats -----
+1.5 + 2.5
+0.1 + 0.2
+3.14 * 2
+
+
+# ----- Variable assignment and reuse -----
+a = 10
+b = 20
+c = a + b
+c
+a * b - c
+
+
+# ----- ans (last result) -----
+100
+ans + 1
+ans * 2
+ans % 7
+
+
+# ----- Nested expressions -----
+((2 + 3) * (4 - 1)) ^ 2
+1 + 2 + 3 + 4 + 5
+
+
+# ----- User-defined functions -----
+f(x) = x ^ 2
+f(3)
+f(0)
+f(-4)
+
+g(x, y) = x + y
+g(3, 4)
+g(0, 0)
+g(-1, -2)
+
+# function with a constant inside
+n = 5
+h(x) = x + n
+h(10)
+
+# nested function call
+add(a, b) = a + b
+mul(a, b) = a * b
+mul(add(1, 2), add(3, 4))
+
+
+# ----- Functions calling functions -----
+double(x) = x * 2
+quad(x) = double(double(x))
+quad(3)
+
+
+# ----- Functions using outer variables -----
+base = 100
+offset(x) = x + base
+offset(42)
+
+
+# ----- Builtin functions -----
+sqrt(16)
+sqrt(2)
+abs(-9)
+abs(9)
+floor(3.9)
+ceil(3.1)
+round(3.5)
+factorial(5)
+factorial(0)
+exp(0)
+exp(1)
+log(1)
+log2(8)
+log10(1000)
+sin(0)
+cos(0)
+tan(0)
+
+
+# ----- Builtins with expressions as args -----
+sqrt(a * a)
+floor(pi)
+ceil(e)
+sin(pi / 2)
+cos(pi)
+log(e)
+
+
+# ----- Constants -----
+pi
+e
+tau
+2 * pi
+
+
+# ----- Modulo edge cases -----
+0 % 5
+5 % 5
+-7 % 3
+
+
+# ----- Chained assignments -----
+p = 2
+q = p * 3
+r = q + p
+r
+
+
+# ----- Large numbers -----
+1000000 * 1000000
+2 ^ 32
+
+
+# ----- Zero in operations -----
+0 + 0
+0 * 999
+0 ^ 0
+999 * 0
+
